@@ -938,14 +938,21 @@ class DMlingmodm(DisplayManager):
         username = libcalamares.globalstorage.value("username") or username
         if not username:
             raise ValueError("Lingmo DM requires the installed user")
+        state_path = os.path.join(self.root_mount_point, "etc/lingmo-oobe-account.conf")
+        state = configparser.ConfigParser()
+        state.optionxform = str
+        state["Account"] = {"User": username, "Autologin": "true" if do_autologin else "false"}
+        with open(state_path, "w") as stream:
+            state.write(stream)
+        os.chmod(state_path, 0o600)
         conf_path = os.path.join(self.root_mount_point, "etc/lingmo-dm.conf")
         config = configparser.ConfigParser()
         config.optionxform = str
         config.read(conf_path)
         if not config.has_section("Autologin"):
             config.add_section("Autologin")
-        config.set("Autologin", "User", username if do_autologin else "")
-        config.set("Autologin", "Session", "lingmo-wayland")
+        config.set("Autologin", "User", username)
+        config.set("Autologin", "Session", "lingmo-oobe")
         with open(conf_path, "w") as stream:
             config.write(stream)
 

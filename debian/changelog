@@ -1,6 +1,7 @@
-lingmo-installer (5.0.8.lingmo.3) unstable; urgency=medium
+lingmo-installer (5.0.8.lingmo.4) unstable; urgency=medium
 
   * Start the installed Wayland session directly and honor automatic login.
+  * Route the first installed session through Lingmo Aurora OOBE.
 
  -- Lingmo OS Team <team@lingmo.org>  Mon, 09 Nov 2026 12:00:00 +0800
 
