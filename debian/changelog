@@ -1,3 +1,9 @@
+lingmo-installer (5.0.9+lingmo5u1) unstable; urgency=medium
+
+  * Route first boot through lingmo-initial-setup.
+
+ -- Lingmo OS Team <team@lingmo.org>  Sat, 15 Nov 2026 13:00:00 +0800
+
 lingmo-installer (5.0.8.lingmo.4) unstable; urgency=medium
 
   * Start the installed Wayland session directly and honor automatic login.
@@ -17,7 +23,7 @@ lingmo-installer (5.0.8.lingmo.1) unstable; urgency=medium
   * settings.conf: enable users module in show and exec sequences so the
     installer collects username and password during installation.
   * displaymanager/main.py: add DMlingmodm class that writes
-    /etc/lingmo-dm.conf with Session=lingmo-oobe for first-boot autologin.
+    /etc/lingmo-dm.conf with Session=lingmo-initial-setup for first-boot autologin.
     OOBE switches it to lingmo-wayland on completion.
   * displaymanager/displaymanager.conf: add lingmo-dm as first entry in
     displaymanagers list so it takes priority when installed.
